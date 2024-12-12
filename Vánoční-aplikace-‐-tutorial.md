@@ -58,7 +58,7 @@ Uložení stavu:
 Použijte SharedPreferences pro ukládání stavu otevřených políček.
 Vánoční doplňky:
 
-Přidejte animace: Např. animace sněhových vloček pomocí knihovny Lottie.
+Přidejte animace: Např. animace sněhových vloček pomocí knihovny .
 Zvuky: Použijte MediaPlayer k přehrání krátkých melodií.
 
 # Postup vzniku aplikace
