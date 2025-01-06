@@ -64,7 +64,9 @@ Animovaný vánoční stromek je definován jako `AnimationDrawable`
 - Jednotlivé snímky animace se musí vložit do složky `drawable`
 - Dále se vytvoří XML soubor, konkrétně v této aplikace `tree_animation.xml` a to ve složce `drawable`:
 ![image](https://github.com/user-attachments/assets/73b1d6c2-e665-420f-bb7f-fa319ceb261c)
+
 - použijeme animaci:
+
 ![image](https://github.com/user-attachments/assets/99c0beff-ecfb-4949-8b59-4f4aa27c5885)
 
 4. Citáty v dialogovém okénku
@@ -72,6 +74,7 @@ Animovaný vánoční stromek je definován jako `AnimationDrawable`
 
 ## Omezování funkcionalit na prosinec
 Aby se aplikace aktivovala pouze v prosinci, používáme následující logiku:
+
 ![image](https://github.com/user-attachments/assets/4cb56dfd-3548-450a-a0ce-ec49c405439a)
 
 ## Klíčové soubory
@@ -102,8 +105,10 @@ Textová oblast je dynamicky načtena z pole `quotes` a přiřazena podle aktuá
 
 ### MainActivity - Dynamické řízení dialogu
 Zobrazení dialogu pomocí `showDayContent(dayItem: DayItem)`
+
 **Kroky**
 1. Spuštení `dialog_content.xml`
+
 ![image](https://github.com/user-attachments/assets/aa1c4440-91f4-42c5-9628-8e394cb2b1ea)
 - tento layout je připojen jako poheld k dialogu
 
@@ -112,7 +117,9 @@ Zobrazení dialogu pomocí `showDayContent(dayItem: DayItem)`
 
 3. Dynamické nastavování viditelnosti
 Každý den v kalendáři má specifický obsah, který je určen přes parametry v objektu `DayItem`. Na základě těchto hodnot se nastavuje viditelnost a obsah komponent.
+
 ![image](https://github.com/user-attachments/assets/61542424-d2c3-4ef9-92eb-7d178f263be5)
+
 - Pokud je stromek pro daný den aktivní (`showTree`), nastaví se animace a viditelnost na `VISIBLE`.
 - V opačném případě se skryje (`GONE`).
 
@@ -121,16 +128,20 @@ Každý den v kalendáři má specifický obsah, který je určen přes parametr
 - Text citátu je přiřazen podle hodnoty `content` objektu `DayItem`.
 
 5. Přidání tlačítek pro přehrávání hudby
+
 ![image](https://github.com/user-attachments/assets/31c8c0dd-1615-4386-bd28-c70a9a0648f2)
+
 - Viditelnost tlačítek: Zobrazuje se pouze pro dny s nastaveným zvukovým souborem (`soundResId`).
 
 6. Zobrazení dialogu
+
 ![image](https://github.com/user-attachments/assets/7e44a5fd-4ed6-4702-8157-b9d38345b52a)
 
 - Po kliknutí na tlačítko "Zavřít" se dialog zavře a hudba se zastaví.
 - Po kliknutí na tlačítko "Sdílet" se vyvolá metoda `ShareContent`, která umožní sdílení obsahu v dalších aplikacích (ale pouze text).
 
 Metoda `shateContent`
+
 ![image](https://github.com/user-attachments/assets/dc12779b-0036-4877-8473-0bbb70595015)
 - typ obsahu nastaven na `text/plain` a tzn. že sdílený obsah je textový
 - obsah dne (`content`) je vložen do záměru pomocí `Intent.EXTRA_TEXT`
@@ -138,6 +149,7 @@ Metoda `shateContent`
 
 7. Hudba- přehrávání a zastavení
 Hudba je implementována pomocí třídy `MediaPlayer`
+
 ![image](https://github.com/user-attachments/assets/c4370b78-75a3-44e2-b304-20ccd0788698)
 - přehrávání hudby: vytvoří se nový objekt `MediaPlayer` a spustí přehrávání
 
