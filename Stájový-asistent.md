@@ -3,11 +3,11 @@
 
 ## Úvod
 
-Tato aplikace je určena pro správu koní, uživatelů a aktivit na farmě. Umožňuje uživatelům přidávat nové koně, uživatele, a sledovat aktivity podle jednotlivých dní pomocí kalendáře. Databáze je implementována pomocí SQLite, což umožňuje efektivní správu dat přímo v aplikaci.
+Tato aplikace je určena pro správu koní, uživatelů a aktivit ve stáji. Umožňuje uživatelům přidávat nové koně, uživatele, a sledovat aktivity podle jednotlivých dní pomocí kalendáře. Databáze je implementována pomocí SQLite, což umožňuje efektivní správu dat přímo v aplikaci.
 
 ## 1. Struktura Databáze
 
-Databáze aplikace obsahuje následující tabulky:
+Pro správu dat byla vytvořena SQLite databáze s názvem `DatabaseHorses`. Tato databáze obsahuje tři hlavní tabulky:
 
 ### **Tabulka pro koně** (`TABLE_HORSES`)
 - **ID koně** (`COL_HORSE_ID`) – Unikátní identifikátor pro každého koně.
@@ -21,6 +21,12 @@ Databáze aplikace obsahuje následující tabulky:
 
 ### **Tabulka pro aktivity** (`TABLE_ACTIVITIES`)
 Tabulka pro sledování aktivit (tato tabulka by měla být přidána v budoucnu pro lepší sledování aktivit jednotlivých uživatelů).
+
+## 1.1 Vytvoření lokální databáze
+### Rozdělení složek: Aplikace je rozdělena do dvou hlavních složek:
+- ui_jezdci - Zde jsou uloženy všechny související funkce pro správu jezdců.
+- ui_koně - Zde jsou uloženy všechny související funkce pro správu koní.
+Databáze koní obsahuje tabulku `Horses` a databáze uživatelů obsahuje tabulku `Users`.
 
 ## 2. Popis Tříd a Funkcí
 
@@ -82,7 +88,7 @@ Tato metoda vrací seznam všech uživatelů z databáze.
 
 ---
 
-### **Horses Database Activity (`HorsesDatabaseActivity`)**
+### **Třída Horses Database Activity (`HorsesDatabaseActivity`)**
 
 Tato aktivita slouží pro zobrazení seznamu koní a přidávání nových koní.
 
@@ -120,7 +126,7 @@ Tato aktivita slouží pro zobrazení seznamu koní a přidávání nových kon�
 
 ---
 
-### **Horse Detail Activity (`HorseDetailActivity`)**
+### **Třída Horse Detail Activity (`HorseDetailActivity`)**
 
 Tato aktivita zobrazuje detailní informace o konkrétním koni.
 
@@ -139,10 +145,9 @@ Tato aktivita zobrazuje detailní informace o konkrétním koni.
     ```kotlin
     dbHelper.deleteHorseByName(horseName)
     ```
-
 ---
 
-### **Add Horse Activity (`AddHorseActivity`)**
+### **Třída Add Horse Activity (`AddHorseActivity`)**
 
 Tato aktivita slouží pro přidání nového koně do databáze.
 
@@ -156,10 +161,11 @@ Tato aktivita slouží pro přidání nového koně do databáze.
     val age = ageEditText.text.toString().toInt()
     dbHelper.addHorse(name, box, age)
     ```
+Do budoucna by byla přidána implementace v podobě zákazu duplicity jmen a boxů. 
 
 ---
 
-### **Users Database Activity (`UsersDatabaseActivity`)**
+### **Třída Users Database Activity (`UsersDatabaseActivity`)**
 
 Tato aktivita zobrazuje seznam uživatelů a umožňuje jejich přidávání a mazání.
 
@@ -201,7 +207,7 @@ Tato aktivita zobrazuje seznam uživatelů a umožňuje jejich přidávání a m
 
 ---
 
-### **Add User Activity (`AddUserActivity`)**
+### **Třída Add User Activity (`AddUserActivity`)**
 
 Tato aktivita slouží pro přidání nového uživatele do databáze.
 
@@ -215,7 +221,7 @@ Tato aktivita slouží pro přidání nového uživatele do databáze.
 
 ---
 
-### **Overall Database Activity (`OverallDatabaseActivity`)**
+### **Třída Overall Database Activity (`OverallDatabaseActivity`)**
 
 Tato aktivita slouží k zobrazení kalendáře a aktivit pro jednotlivé dny.
 
@@ -242,6 +248,6 @@ Tato aktivita slouží k zobrazení kalendáře a aktivit pro jednotlivé dny.
 
 ## 3. Závěr
 
-Tato aplikace je navržena tak, aby poskytovala kompletní řešení pro správu koní a uživatelů s pomocí databáze SQLite. Umožňuje uživatelům snadno přidávat, upravovat a mazat koně i uživatele, a zároveň sledovat jejich aktivity pomocí kalendáře.
+Tato aplikace je navržena tak, aby poskytovala kompletní řešení pro správu koní a uživatelů s pomocí databáze SQLite. Umožňuje uživatelům snadno přidávat, upravovat a mazat koně i uživatele, a zároveň sledovat jejich aktivity pomocí kalendáře. Pro další implemetace by byly určitě návrhy, jako je například vygenerování týdenního a měsíčního přehledu o aktivitě ve stáji, zabránit duplicitě jmen (u jezdců i u koní) a duplicitě boxů nebo např. aktualizace věku u koní s každým rokem. 
 
 
